@@ -1,156 +1,66 @@
-# Portfake
+<p align="center">
+  <img src="src-tauri/icons/icon.png" alt="Portfake" width="96" height="96" />
+</p>
 
-一款轻量级的 API 模拟服务器，基于 Tauri + Vue 3 + Rust 构建。
+<h1 align="center">Portfake</h1>
+
+<p align="center"><strong>让前端开发不必等待后端接口</strong></p>
+
+<p align="center">
+  在桌面配置 Mock 接口，一键启动本地 HTTP 服务。<br />
+  用动态响应模板和请求日志，完成开发与联调。
+</p>
+
+<p align="center">
+  <a href="https://github.com/DashingMonkey/portfake/releases"><img src="https://img.shields.io/badge/download-releases-0085c8?style=flat-square" alt="下载发布版本" /></a>
+  <a href="https://github.com/DashingMonkey/portfake/releases"><img src="https://img.shields.io/badge/version-1.0.1-0085c8?style=flat-square" alt="版本 1.0.1" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b9b69?style=flat-square" alt="MIT 许可证" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows-0078d4?style=flat-square" alt="Windows" />
+</p>
+
+<p align="center">
+  <a href="doc/getting-started_zh.md">快速开始</a> ·
+  <a href="doc/usage_zh.md">使用指南</a> ·
+  <a href="doc/templates_zh.md">响应模板</a> ·
+  <a href="doc/development_zh.md">开发构建</a>
+</p>
+
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 ## 功能特性
 
-- **Mock API 管理**：创建并组织 Mock API 接口到集合中
-- **本地模拟服务器**：运行本地服务器以提供 Mock API 服务
-- **请求编辑器**：为每个接口定义方法、URL、请求头和响应体
-- **响应模板**：使用模板语法生成动态响应
-- **集合管理**：将 Mock 接口组织到文件夹中，支持拖拽排序
-- **导入/导出**：轻松共享集合
-- **类 VS Code 界面**：浅色/深色主题、可调整大小的面板、标签页
+- **本地 Mock 服务**：在 `127.0.0.1` 启动本地 HTTP 服务，可配置端口和 CORS 来源。
+- **集合与接口管理**：用集合整理接口，分别控制集合和接口启用状态。
+- **路由匹配**：按 HTTP 方法和路径匹配接口，支持 `/api/products/:id` 形式的路径参数。
+- **响应编辑器**：自定义状态码、响应头与正文，也可用未保存的临时接口快速验证。
+- **动态响应模板**：组合 UUID、时间戳、随机值和路径参数，生成动态响应。
+- **请求日志**：按时间查看请求方法、路径、状态码、查询参数、请求头和正文，最多保留 500 条。
+- **桌面体验**：浅色/深色主题、标签页、可调整面板和本地 SQLite 数据存储。
 
-## 技术栈
+## 快速开始
 
-| 层级 | 技术 |
-|------|------|
-| 桌面框架 | Tauri 2 |
-| 前端 | Vue 3 + TypeScript |
-| 样式 | Tailwind CSS |
-| 状态管理 | Pinia |
-| HTTP 服务器 | Axum (Rust) |
-| 数据库 | SQLite (rusqlite) |
+1. 从[发布页](https://github.com/DashingMonkey/portfake/releases)下载并启动 Portfake。
+2. 创建集合和接口，例如 `GET /api/products/:id`，填写 JSON 响应并保存。
+3. 启动服务器后访问 `http://127.0.0.1:3210/api/products/1001`，再从请求日志查看调用记录。
 
-## 目录结构
+详细步骤见[快速开始文档](doc/getting-started_zh.md)；模板语法、端口与 CORS 配置可从顶部导航进入。
 
-```
-portfake/
-├── src/                          # Vue 前端
-│   ├── components/               # UI 组件
-│   │   ├── common/              # EmptyState、SettingsDialog、Toast、MethodSelect
-│   │   ├── layout/              # AppHeader
-│   │   ├── tabs/                # TabBar
-│   │   └── workspace/           # SidebarPanel、MainWorkspace、RequestEditor
-│   ├── stores/                  # Pinia 状态管理
-│   │   ├── tabs.ts             # 标签页管理
-│   │   ├── settings.ts         # 主题、UI 状态
-│   │   ├── server.ts           # 模拟服务器状态
-│   │   ├── collections.ts      # 集合树管理
-│   │   └── types.ts            # TypeScript 类型定义
-│   └── composables/              # Vue 组合式函数
-│       └── useToast.ts          # Toast 通知
-│
-├── src-tauri/                    # Rust 后端
-│   ├── src/
-│   │   ├── commands/            # Tauri 命令处理
-│   │   │   ├── server.rs       # 模拟服务器控制（启动/停止）
-│   │   │   ├── collections.rs  # 集合 CRUD
-│   │   │   ├── requests.rs     # 请求 CRUD
-│   │   │   └── examples.rs     # 示例生成
-│   │   ├── db/                  # 数据库层
-│   │   │   ├── mod.rs          # SQLite 连接
-│   │   │   ├── schema.rs      # 表结构定义
-│   │   │   ├── collections.rs # 集合操作
-│   │   │   ├── requests.rs    # 请求操作
-│   │   │   └── examples.rs    # 示例操作
-│   │   ├── models/              # 数据模型
-│   │   ├── server/              # Axum HTTP 服务器
-│   │   │   └── mod.rs          # 模拟服务器实现
-│   │   ├── template/            # 响应模板引擎
-│   │   │   └── mod.rs          # 模板解析与渲染
-│   │   └── example_gen/         # 示例响应生成器
-│   │       └── mod.rs
-│   └── Cargo.toml
-│
-├── package.json                  # Node 依赖
-├── vite.config.ts               # Vite 打包配置
-├── tailwind.config.js           # Tailwind 主题配置
-└── tauri.conf.json              # Tauri 应用配置
-```
+## 界面预览
 
-## 数据存储
+以下截图使用真实界面与模拟数据，点击可查看大图。
 
-### SQLite 数据库（按工作区）
+### 接口与响应模板
 
-每个工作区是位于可执行文件目录下的独立 `.db` 文件。
+| 浅色 | 深色 |
+| :---: | :---: |
+| [![接口与响应模板 · 浅色](doc/images/editor-light.png)](doc/images/editor-light.png) | [![接口与响应模板 · 深色](doc/images/editor-dark.png)](doc/images/editor-dark.png) |
 
-| 表名 | 说明 |
-|------|------|
-| `collections` | 文件夹层级结构（id、parent_id、name、sort_order） |
-| `requests` | Mock 接口（method、path、headers、body、response_delay） |
-| `examples` | 关联到请求的示例响应 |
+### 请求日志
 
-### 浏览器 localStorage（按工作区）
+| 浅色 | 深色 |
+| :---: | :---: |
+| [![请求日志 · 浅色](doc/images/logs-light.png)](doc/images/logs-light.png) | [![请求日志 · 深色](doc/images/logs-dark.png)](doc/images/logs-dark.png) |
 
-| 键名 | 说明 |
-|------|------|
-| `portfake-{workspace}-tabs` | 打开的标签页状态 |
-| `portfake-{workspace}-drafts` | 未保存的请求更改 |
-| `portfake-settings` | 全局设置（主题、当前工作区、UI 状态） |
+---
 
-## 依赖列表
-
-### 前端（package.json）
-
-```
-vue@^3.5.32
-pinia@^3.0.4
-@headlessui/vue
-@tauri-apps/api@^2.0.0
-@tauri-apps/cli@^2.0.0
-@vitejs/plugin-vue@^5.0.0
-tailwindcss
-typescript
-vite
-vue-tsc
-```
-
-### 后端（Cargo.toml）
-
-```
-tauri@2
-tauri-plugin-shell
-serde/serde_json
-tokio (full)
-rusqlite (bundled)
-uuid
-chrono
-axum
-tower
-tower-http (cors)
-log/env_logger
-anyhow
-rand
-regex
-```
-
-## 构建
-
-```bash
-# 安装前端依赖
-npm install
-
-# 开发模式运行
-npm run tauri dev
-
-# 生产环境构建
-npm run tauri build
-```
-
-## 模拟服务器
-
-Portfake 运行一个基于 Axum 的本地 HTTP 服务器来提供 Mock API：
-
-- 默认地址：`http://localhost:3210`
-- 提供所有配置的 Mock 接口
-- 支持动态响应模板
-- 可配置响应延迟用于测试
-
-## 窗口与界面
-
-- 默认尺寸：1280x800，最小：900x600
-- 自定义无边框窗口，带标题栏控制按钮
-- 类 VS Code 活动栏和侧边栏布局
-- 浅色/深色主题支持
+基于 [MIT 许可证](LICENSE) 开源。

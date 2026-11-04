@@ -1,156 +1,66 @@
-# Portfake
+<p align="center">
+  <img src="src-tauri/icons/icon.png" alt="Portfake" width="96" height="96" />
+</p>
 
-A lightweight API Mock Server built with Tauri + Vue 3 + Rust.
+<h1 align="center">Portfake</h1>
+
+<p align="center"><strong>Build your frontend before the backend is ready</strong></p>
+
+<p align="center">
+  Configure mock endpoints on your desktop and start a local HTTP server.<br />
+  Use dynamic response templates and request logs to test your integrations.
+</p>
+
+<p align="center">
+  <a href="https://github.com/DashingMonkey/portfake/releases"><img src="https://img.shields.io/badge/download-releases-0085c8?style=flat-square" alt="Download releases" /></a>
+  <a href="https://github.com/DashingMonkey/portfake/releases"><img src="https://img.shields.io/badge/version-1.0.1-0085c8?style=flat-square" alt="Version 1.0.1" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b9b69?style=flat-square" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows-0078d4?style=flat-square" alt="Windows" />
+</p>
+
+<p align="center">
+  <a href="doc/getting-started.md">Getting started</a> ·
+  <a href="doc/usage.md">User guide</a> ·
+  <a href="doc/templates.md">Response templates</a> ·
+  <a href="doc/development.md">Development</a>
+</p>
+
+<p align="center"><strong>English</strong> · <a href="README_zh.md">简体中文</a></p>
 
 ## Features
 
-- **Mock API Management**: Create and organize mock API endpoints into collections
-- **Local Mock Server**: Run a local server to serve your mock APIs
-- **Request Editor**: Define method, URL, headers, and response body for each endpoint
-- **Response Templates**: Use template syntax to generate dynamic responses
-- **Collections**: Organize mock endpoints into folders with drag-and-drop
-- **Import/Export**: Share collections easily
-- **VSCode-inspired UI**: Light/dark themes, resizable panels, tabbed interface
+- **Local mock server**: run an HTTP server on `127.0.0.1` with configurable port and CORS origins.
+- **Collections and endpoints**: organize endpoints in collections and enable or disable each level independently.
+- **Route matching**: match by HTTP method and path, including parameterized paths such as `/api/products/:id`.
+- **Response editor**: customize status codes, response headers, and bodies, or use unsaved temporary endpoints for a quick check.
+- **Dynamic response templates**: combine UUIDs, timestamps, random values, and path parameters in response bodies.
+- **Request logs**: inspect method, path, status, query parameters, headers, and body, with up to 500 entries retained.
+- **Desktop workflow**: light and dark themes, tabs, resizable panels, and local SQLite storage.
 
-## Tech Stack
+## Getting started
 
-| Layer | Technology |
-|-------|------------|
-| Desktop Framework | Tauri 2 |
-| Frontend | Vue 3 + TypeScript |
-| Styling | Tailwind CSS |
-| State Management | Pinia |
-| HTTP Server | Axum (Rust) |
-| Database | SQLite (rusqlite) |
+1. Download Portfake from the [releases page](https://github.com/DashingMonkey/portfake/releases) and launch it.
+2. Create a collection and endpoint, such as `GET /api/products/:id`, then save a JSON response.
+3. Start the server, request `http://127.0.0.1:3210/api/products/1001`, and inspect the call in Request Logs.
 
-## Architecture
+See the [Getting started guide](doc/getting-started.md) for the full walkthrough. The links above cover templates, configuration, and development.
 
-```
-portfake/
-├── src/                          # Vue frontend
-│   ├── components/               # UI components
-│   │   ├── common/              # EmptyState, SettingsDialog, Toast, MethodSelect
-│   │   ├── layout/             # AppHeader
-│   │   ├── tabs/               # TabBar
-│   │   └── workspace/          # SidebarPanel, MainWorkspace, RequestEditor
-│   ├── stores/                  # Pinia stores
-│   │   ├── tabs.ts            # Tab management
-│   │   ├── settings.ts        # Theme, UI state
-│   │   ├── server.ts          # Mock server state
-│   │   ├── collections.ts     # Collection tree management
-│   │   └── types.ts           # TypeScript types
-│   └── composables/             # Vue composables
-│       └── useToast.ts         # Toast notifications
-│
-├── src-tauri/                    # Rust backend
-│   ├── src/
-│   │   ├── commands/           # Tauri command handlers
-│   │   │   ├── server.rs      # Mock server control (start/stop)
-│   │   │   ├── collections.rs # Collection CRUD
-│   │   │   ├── requests.rs    # Request CRUD
-│   │   │   └── examples.rs    # Example generation
-│   │   ├── db/                # Database layer
-│   │   │   ├── mod.rs         # SQLite connection
-│   │   │   ├── schema.rs      # Table definitions
-│   │   │   ├── collections.rs # Collection operations
-│   │   │   ├── requests.rs    # Request operations
-│   │   │   └── examples.rs    # Example operations
-│   │   ├── models/            # Data models
-│   │   ├── server/            # Axum HTTP server
-│   │   │   └── mod.rs         # Mock server implementation
-│   │   ├── template/          # Response template engine
-│   │   │   └── mod.rs         # Template parsing & rendering
-│   │   └── example_gen/       # Example response generator
-│   │       └── mod.rs
-│   └── Cargo.toml
-│
-├── package.json                  # Node dependencies
-├── vite.config.ts               # Vite bundler config
-├── tailwind.config.js           # Tailwind theme config
-└── tauri.conf.json             # Tauri app config
-```
+## Screenshots
 
-## Data Storage
+Real application UI with simulated data, shown in Chinese. Click an image to view it at full size.
 
-### SQLite Database (Per Workspace)
+### Endpoints and response templates
 
-Each workspace is a separate `.db` file located in the executable directory.
+| Light | Dark |
+| :---: | :---: |
+| [![Endpoints and response templates · Light](doc/images/editor-light.png)](doc/images/editor-light.png) | [![Endpoints and response templates · Dark](doc/images/editor-dark.png)](doc/images/editor-dark.png) |
 
-| Table | Description |
-|-------|-------------|
-| `collections` | Folder hierarchy (id, parent_id, name, sort_order) |
-| `requests` | Mock endpoints (method, path, headers, body, response_delay) |
-| `examples` | Example responses linked to requests |
+### Request logs
 
-### Browser localStorage (Per Workspace)
+| Light | Dark |
+| :---: | :---: |
+| [![Request logs · Light](doc/images/logs-light.png)](doc/images/logs-light.png) | [![Request logs · Dark](doc/images/logs-dark.png)](doc/images/logs-dark.png) |
 
-| Key | Description |
-|-----|-------------|
-| `portfake-{workspace}-tabs` | Open tabs state |
-| `portfake-{workspace}-drafts` | Unsaved request changes |
-| `portfake-settings` | Global settings (theme, active workspace, UI state) |
+---
 
-## Dependencies
-
-### Frontend (package.json)
-
-```
-vue@^3.5.32
-pinia@^3.0.4
-@headlessui/vue
-@tauri-apps/api@^2.0.0
-@tauri-apps/cli@^2.0.0
-@vitejs/plugin-vue@^5.0.0
-tailwindcss
-typescript
-vite
-vue-tsc
-```
-
-### Backend (Cargo.toml)
-
-```
-tauri@2
-tauri-plugin-shell
-serde/serde_json
-tokio (full)
-rusqlite (bundled)
-uuid
-chrono
-axum
-tower
-tower-http (cors)
-log/env_logger
-anyhow
-rand
-regex
-```
-
-## Build
-
-```bash
-# Install frontend dependencies
-npm install
-
-# Run in development mode
-npm run tauri dev
-
-# Build for production
-npm run tauri build
-```
-
-## Mock Server
-
-Portfake runs a local Axum-based HTTP server to serve your mock APIs:
-
-- Default address: `http://localhost:3210`
-- Serves all configured mock endpoints
-- Supports dynamic response templates
-- Configurable response delay for testing
-
-## Window & UI
-
-- Default size: 1280x800, minimum: 900x600
-- Custom frameless window with title bar controls
-- VSCode-inspired activity bar and sidebar layout
-- Light/dark theme support
+Released under the [MIT license](LICENSE).
