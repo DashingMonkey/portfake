@@ -4,7 +4,7 @@
 
 ## Install and launch
 
-Get a release artifact from the [releases page](https://gitee.com/dashingmonkey/portfake/releases) and launch Portfake. To run from source, see [Development](development.md).
+Get a release artifact from the [releases page](https://github.com/DashingMonkey/portfake/releases) and launch Portfake. To run from source, see [Development](development.md).
 
 ## Create your first mock endpoint
 

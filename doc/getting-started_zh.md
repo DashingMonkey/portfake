@@ -4,7 +4,7 @@
 
 ## 安装与启动
 
-在 [发布页](https://gitee.com/dashingmonkey/portfake/releases) 获取发布文件并启动 Portfake。从源码运行的步骤见 [开发构建](development_zh.md)。
+在 [发布页](https://github.com/DashingMonkey/portfake/releases) 获取发布文件并启动 Portfake。从源码运行的步骤见 [开发构建](development_zh.md)。
 
 ## 创建第一个 Mock 接口
 
